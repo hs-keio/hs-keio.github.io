@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hideo Saito, PhD</title>
+<meta name="description" content="Hideo Saito - Professor, Keio University. 3D computer vision, multiview geometry, and AI-driven spatial intelligence.">
+<style>
+  :root{
+    --text:#2C2C2B; --muted:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7;
+    --surface:#F0EFED; --border:#E6E5E3; --accent:#2783DE; --accent-soft:#E5F2FC;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --text:#FFFFFF; --muted:rgba(255,255,255,.65); --canvas:#191919; --soft:#202020;
+      --surface:#383836; --border:rgba(255,255,255,.20); --accent:#5E9FE8; --accent-soft:rgba(94,159,232,.12);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{animation:none!important; transition:none!important}}
+  body{
+    margin:0; background:var(--canvas); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+    font-size:16px; line-height:1.6;
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+  .wrap{max-width:920px; margin:0 auto; padding:0 32px}
+
+  /* Nav */
+  nav{position:sticky; top:0; z-index:10; background:var(--canvas); border-bottom:1px solid var(--border)}
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:60px; flex-wrap:wrap}
+  .brand{font-weight:600; font-size:15px}
+  .navlinks{display:flex; gap:4px; flex-wrap:wrap; list-style:none; margin:0; padding:0}
+  .navlinks a{
+    display:inline-flex; align-items:center; min-height:36px; padding:4px 10px;
+    border-radius:8px; color:var(--muted); font-size:14px;
+  }
+  .navlinks a:hover{background:var(--soft); color:var(--text); text-decoration:none}
+
+  /* Hero */
+  header.hero{padding:64px 0 48px; border-bottom:1px solid var(--border)}
+  header.hero .wrap{display:flex; gap:40px; align-items:center; flex-wrap:wrap}
+  .portrait{
+    width:168px; height:168px; flex:0 0 168px; border-radius:50%; overflow:hidden;
+    background:var(--surface); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:13px;
+  }
+  .portrait img{width:100%; height:100%; object-fit:cover; display:block}
+  .hero-text{flex:1 1 380px; min-width:260px}
+  h1{font-size:40px; line-height:1.15; margin:0 0 6px; letter-spacing:-.02em}
+  .role{font-size:17px; color:var(--muted); margin:0 0 4px}
+  .name-ja{font-size:14px; color:var(--muted); margin:0 0 20px}
+  .cta{display:flex; gap:10px; flex-wrap:wrap; margin:0; padding:0; list-style:none}
+  .cta a{
+    display:inline-flex; align-items:center; min-height:40px; padding:8px 16px; border-radius:8px;
+    font-size:14px; border:1px solid var(--border); background:var(--soft); color:var(--text);
+  }
+  .cta a.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .cta a:hover{text-decoration:none; border-color:var(--accent)}
+  .cta a.primary:hover{opacity:.9}
+
+  /* Sections */
+  section{padding:56px 0; border-bottom:1px solid var(--border)}
+  section:last-of-type{border-bottom:none}
+  .eyebrow{font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 8px; font-weight:600}
+  h2{font-size:28px; margin:0 0 20px; letter-spacing:-.01em}
+  h3{font-size:17px; margin:32px 0 12px}
+  h3:first-of-type{margin-top:0}
+  p{margin:0 0 16px}
+  .tagline{font-size:19px; color:var(--text); margin:0 0 24px; max-width:46ch}
+  .body-copy{max-width:70ch}
+
+  /* Topic cards */
+  .topics{display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:20px}
+  .topic{border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--soft); display:flex; flex-direction:column}
+  .topic .thumb{
+    height:160px; background:var(--surface); border-bottom:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:12px;
+  }
+  .topic .thumb img{width:100%; height:100%; object-fit:cover; display:block}
+  .topic .body{padding:18px 20px; flex:1 1 auto}
+  .topic h3{margin:0 0 6px; font-size:16px}
+  .topic p{margin:0 0 10px; font-size:14px; color:var(--muted)}
+  .topic .paper{font-size:13px; margin:0; color:var(--text)}
+  .topic .venue{color:var(--muted); font-style:italic}
+
+  /* Lists */
+  .entry{padding:14px 0; border-bottom:1px solid var(--border)}
+  .entry:last-child{border-bottom:none}
+  .entry .head{font-weight:600; font-size:15px; margin:0 0 2px}
+  .entry .sub{margin:0; font-size:14px; color:var(--muted)}
+  ul.plain{margin:0; padding-left:20px}
+  ul.plain li{margin-bottom:8px}
+  .two-col{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px 40px}
+
+  .callout{
+    border:1px solid var(--border); border-left:3px solid var(--accent);
+    background:var(--accent-soft); border-radius:8px; padding:18px 22px;
+  }
+  .callout p:last-child{margin-bottom:0}
+  .callout .talk-title{font-weight:600; margin-bottom:6px}
+
+  table.cv{width:100%; border-collapse:collapse; font-size:15px}
+  table.cv th, table.cv td{text-align:left; vertical-align:top; padding:10px 0; border-bottom:1px solid var(--border)}
+  table.cv tr:last-child th, table.cv tr:last-child td{border-bottom:none}
+  table.cv th{width:150px; font-weight:600; color:var(--muted); font-variant-numeric:tabular-nums; padding-right:16px}
+  .scroll-x{overflow-x:auto}
+
+  .note{font-size:14px; color:var(--muted); margin:-8px 0 20px}
+
+  /* Publications */
+  .year{font-size:13px; font-weight:600; letter-spacing:.04em; color:var(--muted); margin:32px 0 8px; padding-bottom:6px; border-bottom:1px solid var(--border)}
+  .year:first-of-type{margin-top:0}
+  .pub{display:block; gap:18px; padding:14px 0; border-bottom:1px solid var(--border)}
+  .pub:last-child{border-bottom:none}
+  .pub .venue-tag{
+    display:inline-block; font-size:12px; font-weight:600; color:var(--accent);
+    background:var(--accent-soft); border-radius:6px; padding:3px 8px;
+  }
+  .pub .ws{font-size:12px; color:var(--muted); margin-left:6px}
+  .pub .meta{flex:1 1 auto; min-width:0}
+  .pub .t{font-weight:600; font-size:15px; margin:0 0 2px}
+  .pub .t a{color:var(--text); text-decoration:none; border-bottom:1px solid transparent}
+  .pub .t a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+  .pub .a{margin:0; font-size:13px; color:var(--muted)}
+  .pub .a strong{color:var(--text); font-weight:600}
+  .pub .v{margin:6px 0 0}
+  .pub .award{display:inline-block; margin:6px 0 0 8px; font-size:12px; color:var(--accent)}
+  @media (max-width:640px){
+    .pub{gap:12px}
+  }
+
+  footer{padding:40px 0 56px; background:var(--soft); border-top:1px solid var(--border)}
+  footer .wrap{display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; font-size:14px; color:var(--muted)}
+  footer .name{font-weight:600; color:var(--text)}
+  footer p{margin:0 0 4px}
+
+  @media (max-width:640px){
+    .wrap{padding:0 20px}
+    header.hero{padding:40px 0 32px}
+    header.hero .wrap{gap:24px}
+    h1{font-size:30px}
+    h2{font-size:23px}
+    section{padding:40px 0}
+    .portrait{width:120px; height:120px; flex:0 0 120px}
+    table.cv th{width:112px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">Hideo Saito</span>
+    <ul class="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#publications">Papers</a></li>
+      <li><a href="#career">Career</a></li>
+      <li><a href="#service">Service</a></li>
+      <li><a href="#students">Students</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="portrait"><img src="images/photo.jpg" alt="Hideo Saito" width="900" height="900"></div>
+    <div class="hero-text">
+      <h1>Hideo Saito</h1>
+      <p class="role">Professor, Keio University</p>
+      <p class="name-ja">斎藤 英雄 &middot; Hyper Vision Research Laboratory</p>
+      <ul class="cta">
+        <li><a class="primary" href="mailto:hs@keio.jp">Contact</a></li>
+        <li><a href="http://www.hvrl.ics.keio.ac.jp/">Lab</a></li>
+        <li><a href="https://scholar.google.com/citations?user=JU9x-bcAAAAJ">Google Scholar</a></li>
+        <li><a href="https://orcid.org/0000-0002-2421-9862">ORCID</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="about">
+    <div class="wrap">
+      <p class="eyebrow">About me</p>
+      <div class="body-copy">
+        <p>I am a Professor in the Department of Information and Computer Science, Faculty of Science and Technology, <a href="https://www.keio.ac.jp/">Keio University</a>, Japan, where I lead the <a href="http://www.hvrl.ics.keio.ac.jp/">Hyper Vision Research Laboratory (HVRL)</a>. I currently serve as Chair of the School of Informatics, Management and Human Sciences in the Graduate School of Science and Technology, and as a Group Leader at the Keio AI Research Center, Keio University Global Research Institute (KGRI).</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="publications">
+    <div class="wrap">
+      <p class="eyebrow">Publications</p>
+      <h2>Selected Papers</h2>
+      <p class="note">Selected peer-reviewed papers from recent years. The complete list is available on <a href="https://scholar.google.com/citations?user=JU9x-bcAAAAJ">Google Scholar</a>.</p>
+
+      <p class="year">2026</p>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://ryosukehori.github.io/grip-project/">Ground Reaction Inertial Poser: Physics-based Human Motion Capture from Sparse IMUs and Insole Pressure Sensors</a></p>
+          <p class="a">R. Hori, J.-T. Song, Z. Luo, J. Cao, S. Shin, <strong>H. Saito</strong>, K. Kitani</p>
+          <p class="v"><span class="venue-tag">CVPR 2026</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://arxiv.org/abs/2604.02946">Learning from Synthetic Data via Provenance-Based Input Gradient Guidance</a></p>
+          <p class="a">K. Nagano, R. Fujii, R. Hachiuma, F. Sato, T. Sekii, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">CVPR 2026</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://scholar.google.com/scholar?q=3D+Reconstruction+of+American+Football+Game+Situations+from+Handheld+Monocular+Video">3D Reconstruction of American Football Game Situations from Handheld Monocular Video</a></p>
+          <p class="a">K. Sawafuji, R. Otsubo, D. Mikami, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">CVPR W 2026</span> <span class="ws">CVSports Workshop</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://scholar.google.com/scholar?q=Profile-Specific+3DMM+Regression+from+a+Single+Lateral+Face+Image">Profile-Specific 3DMM Regression from a Single Lateral Face Image</a></p>
+          <p class="a">T. Kanaya, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">CVPR 2026</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://scholar.google.com/scholar?q=MSVS%3A+Multi-Shell+Viewpoint+Sampling+for+Comprehensive+Evaluation+of+3D+Watermarking">MSVS: Multi-Shell Viewpoint Sampling for Comprehensive Evaluation of 3D Watermarking</a></p>
+          <p class="a">T. Matsubara, L. Yao, C. Huang, M. Pan, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">ICASSP 2026</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://scholar.google.com/scholar?q=Real-Time+Dynamic+Digital+Twin+Generation+Using+Multiple+First-Person+Views">Real-Time Dynamic Digital Twin Generation Using Multiple First-Person Views</a></p>
+          <p class="a">H. Yazaki, S. Hirokawa, R. Hori, <strong>H. Saito</strong>, A. Sawada, M. Nakanoya</p>
+          <p class="v"><span class="venue-tag">IEEE VR W 2026</span> <span class="ws">4th Workshop on Seamless Reality (WSR)</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://scholar.google.com/scholar?q=3D+Gaussian+Reference+Parts+for+Robust+Free-Viewpoint+Visual+Inspection">3D Gaussian Reference Parts for Robust Free-Viewpoint Visual Inspection</a></p>
+          <p class="a">K. Ito, S. Ueda, S. Mori, J. Sugano, H. Adachi, <strong>H. Saito</strong> &middot; 2026</p>
+          <p class="v"><span class="venue-tag">IEEE Access</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://scholar.google.com/scholar?q=Efficient+Detailing+and+Update+of+3D+Gaussian+Splatting+from+Feed-Forward+Models+Prediction+Sawada+Saito">Efficient Detailing and Update of 3D Gaussian Splatting from Feed-Forward Models&rsquo; Prediction</a></p>
+          <p class="a">A. Sawada, M. Nakanoya, D. Kanetomo, T. Hosoi, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">IROS 2026</span></p>
+        </div>
+      </div>
+
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://ieeexplore.ieee.org/document/11489808">Preliminary Exploration of Sonification for Spatial Augmentation of Ball-Approach Dynamics and Timing in Tennis</a></p>
+          <p class="a">K. Masai, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">IEEE VR W 2026</span> <span class="ws">4th Workshop on Seamless Reality (WSR)</span></p>
+        </div>
+      </div>
+
+      <p class="year">2025</p>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://arxiv.org/abs/2506.00871">Towards Predicting Any Human Trajectory In Context</a></p>
+          <p class="a">R. Fujii, <strong>H. Saito</strong>, R. Hachiuma</p>
+          <p class="v"><span class="venue-tag">NeurIPS 2025</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://arxiv.org/abs/2509.03385">Human Preference-Aligned Concept Customization Benchmark via Decomposed Evaluation</a></p>
+          <p class="a">R. Ishikawa, R. Fujii, <strong>H. Saito</strong>, R. Hachiuma</p>
+          <p class="v"><span class="venue-tag">ICCV W 2025</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://openaccess.thecvf.com/content/CVPR2025W/CVSPORTS/papers/Hokari_Human_Mesh_Reconstruction_of_Sports_Players_with_Multiple_Dynamic_Cameras_CVPRW_2025_paper.pdf">Human Mesh Reconstruction of Sports Players with Multiple Dynamic Cameras</a></p>
+          <p class="a">Y. Hokari, R. Hori, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">CVPR W 2025</span> <span class="ws">CVSports Workshop</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://mediated-reality.github.io/projects/yasunaga_ismar25/">IntelliCap: Intelligent Guidance for Consistent View Sampling</a></p>
+          <p class="a">A. Yasunaga, <strong>H. Saito</strong>, D. Schmalstieg, S. Mori</p>
+          <p class="v"><span class="venue-tag">ISMAR 2025</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://isogawa.ics.keio.ac.jp/projects/4DGS-McSL/">Occlusion-Free 4D Gaussians for Open Surgery Videos Using Multi-Camera Shadowless Lamps</a></p>
+          <p class="a">Y. Kato, S. Mori, <strong>H. Saito</strong>, Y. Takatsume, H. Kajita, M. Isogawa</p>
+          <p class="v"><span class="venue-tag">MICCAI 2025</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://arxiv.org/abs/2407.14725">CrowdMAC: Masked Crowd Density Completion for Robust Crowd Density Forecasting</a></p>
+          <p class="a">R. Fujii, R. Hachiuma, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">WACV 2025</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://mediated-reality.github.io/projects/horikawa_wacv25/">Dense Depth from Event Focal Stack</a></p>
+          <p class="a">K. Horikawa, M. Isogawa, <strong>H. Saito</strong>, S. Mori</p>
+          <p class="v"><span class="venue-tag">WACV 2025</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://mediated-reality.github.io/projects/yasunaga_icip25/">User-in-the-Loop View Sampling with Error Peaking Visualization</a></p>
+          <p class="a">A. Yasunaga, <strong>H. Saito</strong>, S. Mori</p>
+          <p class="v"><span class="venue-tag">ICIP 2025</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://ieeexplore.ieee.org/document/11214366">Gait Inertial Poser (GIP): Gait-Aware Human Motion Capture Using Shoe-Embedded IMUs</a></p>
+          <p class="a">R. Hori, H. Deguchi, T. Maruyama, M. Tada, <strong>H. Saito</strong> &middot; 2025</p>
+          <p class="v"><span class="venue-tag">IEEE Access</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://ieeexplore.ieee.org/document/11059901">Instant Slow-Motion Visualization of High-Speed Phenomena Based on Event Camera</a></p>
+          <p class="a">K. Matsunaga, K. Masai, <strong>H. Saito</strong> &middot; 2025</p>
+          <p class="v"><span class="venue-tag">IEEE Access</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://doi.org/10.1049/htl2.70049">EgoSurgery-HTS: A Dataset for Egocentric Hand&ndash;Tool Segmentation in Open Surgery Videos</a></p>
+          <p class="a">N. Darjana, R. Fujii, <strong>H. Saito</strong>, H. Kajita &middot; Healthcare Technology Letters</p>
+          <p class="v"><span class="venue-tag">HTL 2025</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://scholar.google.com/scholar?q=Real-Time+Ball+Tracking+and+Action+Classification+using+an+Event+Camera">Real-Time Ball Tracking and Action Classification using an Event Camera</a></p>
+          <p class="a">M. Yamane, M. Yamaguchi, K. Higa, R. Fujiwara, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">MMSports 2025</span> <span class="ws">ACM MM Workshop</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://scholar.google.com/scholar?q=Players+Tracking+and+Identification+for+Minimap+Generation+in+American+Football">Players Tracking and Identification for Minimap Generation in American Football</a></p>
+          <p class="a">R. Otsubo, K. Ishii, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">MMSports 2025</span> <span class="ws">ACM MM Workshop</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://scholar.google.com/scholar?q=Hand+Held+Multi-Object+Tracking+Dataset+in+American+Football">Hand Held Multi-Object Tracking Dataset in American Football</a></p>
+          <p class="a">R. Otsubo, K. Sawafuji, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">MMSports 2025</span> <span class="ws">ACM MM Workshop</span></p>
+        </div>
+      </div>
+
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://ieeexplore.ieee.org/document/11236254">Real-Time Event-Based Tennis Ball Tracking for Augmented Training</a></p>
+          <p class="a">K. Masai, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">ISMAR-Adjunct 2025</span></p>
+        </div>
+      </div>
+
+      <p class="year">2024</p>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://arxiv.org/pdf/2405.19917">Multimodal Cross-Domain Few-Shot Learning for Egocentric Action Recognition</a></p>
+          <p class="a">M. Hatano, R. Hachiuma, R. Fujii, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">ECCV 2024</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://arxiv.org/abs/2405.20030">EMAG: Ego-Motion Aware and Generalizable 2D Hand Forecasting from Egocentric Videos</a></p>
+          <p class="a">M. Hatano, R. Hachiuma, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">ECCV W 2024</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://arxiv.org/abs/2405.19644">EgoSurgery-Phase: A Dataset of Surgical Phase Recognition from Egocentric Open Surgery Videos</a></p>
+          <p class="a">R. Fujii, M. Hatano, <strong>H. Saito</strong>, H. Kajita</p>
+          <p class="v"><span class="venue-tag">MICCAI 2024</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://ieeexplore.ieee.org/document/10683888/">EventPointMesh: Human Mesh Recovery Solely from Event Point Clouds</a></p>
+          <p class="a">R. Hori, M. Isogawa, D. Mikami, <strong>H. Saito</strong> &middot; Vol. 31, No. 9</p>
+          <p class="v"><span class="venue-tag">IEEE TVCG</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://openaccess.thecvf.com/content/CVPR2024W/CVsports/papers/Nakabayashi_Event-based_Ball_Spin_Estimation_in_Sports_CVPRW_2024_paper.pdf">Event-Based Ball Spin Estimation in Sports</a></p>
+          <p class="a">T. Nakabayashi, K. Higa, M. Yamaguchi, R. Fujiwara, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">CVPR W 2024</span> <span class="ws">CVSports Workshop</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://dl.acm.org/doi/pdf/10.1145/3689061.3689067">Time-consistent Ball Tracking and Spin Estimation with Event Camera</a></p>
+          <p class="a">K. Sato, T. Nakabayashi, M. Yamaguchi, K. Higa, R. Fujiwara, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">MMSports 2024</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://arxiv.org/abs/2409.09276">Visuo-Tactile Zero-Shot Object Recognition with Vision-Language Model</a></p>
+          <p class="a">S. Ueda, A. Hashimoto, M. Hamaya, K. Tanaka, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">IROS 2024</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://github.com/deguchihiroyuki/E2GS">E2GS: Event Enhanced Gaussian Splatting</a></p>
+          <p class="a">H. Deguchi, M. Masuda, T. Nakabayashi, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">ICIP 2024</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://arxiv.org/abs/2401.02791">Weakly Semi-Supervised Tool Detection in Minimally Invasive Surgery Videos</a></p>
+          <p class="a">R. Fujii, R. Hachiuma, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">ICASSP 2024</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://scholar.google.com/scholar?q=Occlusion+Free+Multi-Object+Tracking+Extension+using+Multi-Camera+for+Sport">Occlusion Free Multi-Object Tracking Extension using Multi-Camera for Sport</a></p>
+          <p class="a">M. Yamane, A. Kondo, M. Hatano, R. Hori, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">MMSports 2024</span> <span class="ws">ACM MM Workshop</span></p>
+        </div>
+      </div>
+
+      <p class="year">2023</p>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://ieeexplore.ieee.org/document/10269050">Multi-Layer Scene Representation from Composed Focal Stacks</a></p>
+          <p class="a">R. Ishikawa, <strong>H. Saito</strong>, D. Kalkofen, S. Mori &middot; Vol. 29, No. 11</p>
+          <p class="v"><span class="venue-tag">IEEE TVCG</span></p>
+          <span class="award">Best Journal Paper Award, IEEE ISMAR 2023</span>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://github.com/isogawalab/SingleViewSurgicalVideo">High-Quality Virtual Single-Viewpoint Surgical Video: Geometric Autocalibration of Multiple Cameras in Surgical Lights</a></p>
+          <p class="a">Y. Kato, M. Isogawa, S. Mori, <strong>H. Saito</strong>, H. Kajita, Y. Takatsume</p>
+          <p class="v"><span class="venue-tag">MICCAI 2023</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://ieeexplore.ieee.org/document/10160405">Learning Food Picking without Food: Fracture Anticipation by Breaking Reusable Fragile Objects</a></p>
+          <p class="a">R. Yagawa, R. Ishikawa, M. Hamaya, K. Tanaka, A. Hashimoto, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">ICRA 2023</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://tub-rip.github.io/eventvision2023/papers/2023CVPRW_Event-based_Blur_Kernel_Estimation_For_Blind_Motion_Deblurring.pdf">Event-Based Blur Kernel Estimation for Blind Motion Deblurring</a></p>
+          <p class="a">T. Nakabayashi, K. Hasegawa, M. Matsugu, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">CVPR W 2023</span> <span class="ws">Event-based Vision Workshop</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://ieeexplore.ieee.org/document/10146282">Event-Based Camera Tracker by &nabla;t NeRF</a></p>
+          <p class="a">M. Masuda, Y. Sekikawa, <strong>H. Saito</strong> &middot; Vol. 11</p>
+          <p class="v"><span class="venue-tag">IEEE Access</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://ieeexplore.ieee.org/document/10042297">Accuracy Evaluation and Prediction of Single-Image Camera Calibration</a></p>
+          <p class="a">S. Kikkawa, F. Okura, D. Muramatsu, Y. Yagi, <strong>H. Saito</strong> &middot; Vol. 11</p>
+          <p class="v"><span class="venue-tag">IEEE Access</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://ieeexplore.ieee.org/document/10215993">Unsupervised Fall Detection on Edge Devices</a></p>
+          <p class="a">T. Nakabayashi, <strong>H. Saito</strong></p>
+          <p class="v"><span class="venue-tag">MVA 2023</span></p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="meta">
+          <p class="t"><a href="https://scholar.google.com/scholar?q=Screening+for+Degenerative+Cervical+Myelopathy+with+the+10-Second+Grip-and-Release+Test+Using+a+Smartphone+and+Machine+Learning">Screening for Degenerative Cervical Myelopathy with the 10-Second Grip-and-Release Test Using a Smartphone and Machine Learning</a></p>
+          <p class="a">T. Ibara, R. Matsui, T. Koyama, et al., <strong>H. Saito</strong> &middot; 2023</p>
+          <p class="v"><span class="venue-tag">Digital Health</span></p>
+        </div>
+      </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <section id="career">
+    <div class="wrap">
+      <p class="eyebrow">Career</p>
+      <h2>Appointments and Education</h2>
+      <div class="scroll-x">
+        <table class="cv">
+          <tbody>
+            <tr><th>Present</th><td>Chair, School of Informatics, Management and Human Sciences, Graduate School of Science and Technology, Keio University</td></tr>
+            <tr><th>Present</th><td>Group Leader, Keio AI Research Center, Keio University Global Research Institute (KGRI)</td></tr>
+            <tr><th>2006&ndash;present</th><td>Professor, Department of Information and Computer Science, Keio University</td></tr>
+            <tr><th>2001&ndash;2006</th><td>Associate Professor, Department of Information and Computer Science, Keio University</td></tr>
+            <tr><th>1997&ndash;1999</th><td>Visiting Researcher, Virtualized Reality Project, Robotics Institute, Carnegie Mellon University</td></tr>
+            <tr><th>1995&ndash;2001</th><td>Assistant Professor, Department of Information and Computer Science, Keio University</td></tr>
+            <tr><th>1992&ndash;1995</th><td>Research Associate / Assistant Professor, Department of Electrical Engineering, Keio University</td></tr>
+            <tr><th>1992</th><td>Ph.D. in Electrical Engineering, Keio University</td></tr>
+            <tr><th>1989</th><td>M.E. in Electrical Engineering, Keio University</td></tr>
+            <tr><th>1987</th><td>B.E. in Electrical Engineering, Keio University</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="service">
+    <div class="wrap">
+      <p class="eyebrow">Professional Activity</p>
+      <h2>Honors and Service</h2>
+      <div class="two-col">
+        <div>
+          <h3>Honors</h3>
+          <ul class="plain">
+            <li>Fellow, Institute of Electronics, Information and Communication Engineers (IEICE)</li>
+            <li>Fellow, Virtual Reality Society of Japan (VRSJ)</li>
+            <li>Best Journal Paper Award, IEEE ISMAR 2023</li>
+          </ul>
+          <h3>Society Leadership</h3>
+          <ul class="plain">
+            <li>President, Institute of Image Information and Television Engineers (ITE), 2025</li>
+            <li>President, Information and Systems Society of IEICE (IEICE-ISS), 2024</li>
+            <li>Chair, IEICE-ISS Technical Committee on Pattern Recognition and Media Understanding (PRMU)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Conference Leadership</h3>
+          <ul class="plain">
+            <li>General Chair, IEEE ISMAR 2015; Program Chair, IEEE ISMAR 2016</li>
+            <li>Program Chair, ACCV 2014</li>
+            <li>Scientific Program Chair, EuroVR 2020</li>
+            <li>Steering Committee Member, IEEE ISMAR</li>
+            <li>General Chair, MVA 2009; General Co-Chair, ICAT 2006 and 2008</li>
+          </ul>
+          <h3>Editorial</h3>
+          <ul class="plain">
+            <li>Editor-in-Chief, IPSJ Transactions on Computer Vision and Applications</li>
+            <li>Program Committee, ICCV, IEEE ISMAR, CVMP, and others</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="students">
+    <div class="wrap">
+      <p class="eyebrow">Students</p>
+      <h2>Doctoral Graduates</h2>
+      <p class="note">Ph.D. graduates supervised at the Hyper Vision Research Laboratory, Keio University.</p>
+      <div class="scroll-x">
+        <table class="cv">
+          <tr><th>2026</th><td>Ryosuke Hori, Ryo Fujii</td></tr>
+          <tr><th>2025</th><td>Mana Masuda</td></tr>
+          <tr><th>2023</th><td>Atsunori Moteki</td></tr>
+          <tr><th>2022</th><td>Tomoya Kaichi, Linlin Zhang, Takehiro Ozawa</td></tr>
+          <tr><th>2021</th><td>Ryo Hachiuma, Masahiro Yamaguchi, Akiyoshi Kurobe</td></tr>
+          <tr><th>2020</th><td>Yusuke Sekikawa, Yoshikatsu Nakajima, Naoto Ienaga</td></tr>
+          <tr><th>2018</th><td>Siim Meerits</td></tr>
+          <tr><th>2017</th><td>Kosuke Hara</td></tr>
+          <tr><th>2016</th><td>Kunihiro Hasegawa</td></tr>
+          <tr><th>2015</th><td>Sho Tamaki, Takenori Hara</td></tr>
+          <tr><th>2014</th><td>Dao Huu Hung, Takuya Minagawa</td></tr>
+          <tr><th>2013</th><td>Sandy Eggi Martedi</td></tr>
+          <tr><th>2012</th><td>Hiroyuki Segi</td></tr>
+          <tr><th>2011</th><td>Hidenori Tanaka, Yuji Oyamada</td></tr>
+          <tr><th>2010</th><td>Hiroyo Ishikawa, Hideaki Uchiyama, Tomoaki Teshima</td></tr>
+          <tr><th>2009</th><td>Songkran Jarusirisawad, Chutisant Kerdvibulvech, Koichiro Yamauchi</td></tr>
+          <tr><th>2008</th><td>Yuko Uematsu</td></tr>
+          <tr><th>2006</th><td>Satoshi Yaguchi</td></tr>
+          <tr><th>2005</th><td>Jiahui Wang, Daisuke Iso, Naho Inamoto</td></tr>
+          <tr><th>2002</th><td>Makoto Kimura</td></tr>
+        </table>
+      </div>
+      <p class="body-copy">In total, 36 students have received their Ph.D. under my supervision. A full list of past members, including master's and bachelor's graduates, is available on the <a href="http://www.hvrl.ics.keio.ac.jp/past-members/">HVRL past members page</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="name">Hideo Saito</p>
+      <p>Professor, Keio University</p>
+    </div>
+    <div>
+      <p>Department of Information and Computer Science</p>
+      <p>3-14-1 Hiyoshi, Kohoku-ku, Yokohama 223-8522, Japan</p>
+      <p><a href="mailto:hs@keio.jp">hs@keio.jp</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
