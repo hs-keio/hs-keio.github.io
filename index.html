@@ -1,30 +1,312 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AECV 2026 · Advances in Event-based Computer Vision</title>
-<meta name="description" content="ACCV 2026 Workshop on Advances in Event-based Computer Vision, December 15, 2026, Osaka, Japan.">
-<style>
-:root{color-scheme:light dark;--bg:#fff;--text:#222a32;--muted:#536271;--soft:#f3f7fa;--border:#d9e2e9;--accent:#075b9e;--notice:#fff6e9}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-underline-offset:3px}a:focus-visible{outline:3px solid #da8d32;outline-offset:3px}header{background:#111}header img{display:block;width:100%;max-width:1800px;margin:auto;height:auto}nav{border-bottom:1px solid var(--border);background:var(--bg)}nav .wrap{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}nav a{font-weight:650;font-size:14px;text-decoration:none;padding:8px 0}nav .brand{font-size:16px;margin-right:auto;color:var(--text)}.wrap{max-width:1080px;margin:0 auto;padding-left:32px;padding-right:32px}main{padding-top:48px;padding-bottom:72px}section{padding:32px 0;border-bottom:1px solid var(--border);scroll-margin-top:16px}section:first-child{padding-top:0}h1,h2,h3{line-height:1.22;letter-spacing:-.02em}h1{font-size:clamp(30px,4vw,44px);margin:12px 0 20px}h2{font-size:28px;margin:0 0 20px}h3{font-size:20px;margin:28px 0 12px}p{max-width:76ch;margin:0 0 16px}.eyebrow{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}.lede{font-size:18px;color:var(--muted)}.facts{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}.fact{background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:12px 16px}.box{border:1px solid var(--border);border-radius:8px;background:var(--soft);padding:20px 24px;margin:20px 0}.notice{background:var(--notice);border-left:4px solid #bd6d18}ul,ol{padding-left:24px}li{margin:8px 0}.paper-list li{padding:0 0 12px}.paper-list span{display:block;color:var(--muted);font-size:15px}.table-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:8px;margin:20px 0}table{width:100%;border-collapse:collapse;text-align:left;min-width:520px}th,td{border-bottom:1px solid var(--border);padding:12px 16px;vertical-align:top}th{background:var(--soft);font-size:14px}tr:last-child td{border-bottom:0}.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 32px}.people p{margin:0;padding:10px 0;border-bottom:1px solid var(--border)}footer{background:var(--soft);padding:32px 0;color:var(--muted)}footer p{margin:0}code{font-size:.9em;overflow-wrap:anywhere}.small{font-size:14px;color:var(--muted)}@media(max-width:600px){.wrap{padding-left:20px;padding-right:20px}main{padding-top:32px}nav .wrap{gap:4px 16px}nav .brand{width:100%}section{padding:28px 0}.people{grid-template-columns:1fr}.box{padding:16px}h2{font-size:24px}}@media(prefers-color-scheme:dark){:root{--bg:#191e23;--text:#edf1f5;--muted:#b7c3ce;--soft:#232c34;--border:#46535e;--accent:#8ac5fc;--notice:#362b1e}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.speaker{border:1px solid var(--border);border-radius:8px;padding:20px 24px;margin:20px 0}.speaker h3{margin:0 0 4px}.speaker .talk{font-size:18px;font-weight:650;margin:12px 0}.speaker h4{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:16px 0 6px}.speaker .meta{color:var(--muted);margin:0}@media(max-width:600px){.speaker{padding:16px}}
-.speaker-head{display:flex;gap:20px;align-items:center;margin-bottom:4px}.speaker-head img{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--border);background:var(--soft)}.speaker-head .eyebrow{margin-bottom:4px}@media(max-width:600px){.speaker-head img{width:84px;height:84px}}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hideo Saito — Professor, Keio University</title>
+<meta name="description" content="Hideo Saito, Professor at Keio University, leads the Hyper Vision Research Laboratory (HVRL). Computer vision, mixed reality, event-based vision, sports and surgical video analysis.">
+<meta property="og:title" content="Hideo Saito — Professor, Keio University">
+<meta property="og:image" content="assets/portrait.jpg">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><img src="banner_c.png?v=20261208" alt="AECV 2026: Advances in Event-based Computer Vision. December 15, 2026, Osaka, Japan. ACCV 2026 workshop."></header>
-<nav aria-label="Page navigation"><div class="wrap"><a class="brand" href="#top">AECV 2026</a><a href="#program">Program</a><a href="#speakers">Speakers</a><a href="#organizers">Organizers</a><a href="#topics">Topics</a><a href="#submissions">Submissions</a><a href="#dates">Dates</a></div></nav>
-<main id="top" class="wrap">
-<section aria-labelledby="overview"><div class="eyebrow">ACCV 2026 workshop</div><h1 id="overview">Advances in Event-based Computer Vision</h1><p class="lede">AECV 2026 brings together neuromorphic sensing and modern computer vision, from tracking and 3D reconstruction to spiking neural networks and multimodal fusion.</p><div class="facts"><div class="fact"><strong>December 15, 2026</strong><br>Osaka, Japan · In person</div><div class="fact"><strong>Room 1006</strong><br>Held with <a href="https://accv2026.org/">ACCV 2026</a></div><div class="fact"><strong>8 papers · 3 keynotes</strong><br>Posters in Room 1003</div></div><p>Event cameras respond asynchronously to per-pixel brightness changes with microsecond resolution, high dynamic range, and low power consumption. They suit scenes where frame-based cameras suffer from motion blur and latency, such as autonomous driving, high-speed robotics, and sports analysis. AECV 2026 is the first event-based vision workshop at ACCV.</p></section>
-<section id="program"><div class="eyebrow">December 15 · Osaka</div><h2>Program</h2><p>Workshop date and time: <strong>09:00–12:30</strong>, Room 1006. The detailed schedule below extends to 12:40.</p><div class="table-scroll"><table><thead><tr><th scope="col">Time</th><th scope="col">Program</th></tr></thead><tbody><tr><td>09:00–09:05</td><td>Opening</td></tr><tr><td>09:05–10:20</td><td>Oral presentations (8 × 8 min)</td></tr><tr><td>10:20–10:50</td><td>Poster session and Q&amp;A for all 8 papers (Room 1003), break, and room transition</td></tr><tr><td>10:50–11:25</td><td>Keynote 1: Vladislav Golyanik — <a href="#speakers">“Event-based 4D Computer Vision”</a></td></tr><tr><td>11:25–12:00</td><td>Keynote 2: Shintaro Shiba — <a href="#speakers">“The Motion Estimation Trilemma: Balancing Accuracy, Speed, and Compute in Event Vision”</a></td></tr><tr><td>12:00–12:35</td><td>Keynote 3: Shuang Guo — <a href="#speakers">“Event-based Vision: from perception to planning and control”</a></td></tr><tr><td>12:35–12:40</td><td>Closing</td></tr></tbody></table></div>
-<h3>Oral presentations</h3><p>Eight minutes per paper. The order moves from event sensing and acquisition, through learning and multimodal estimation, to tracking applications in vision and sports.</p><ol class="paper-list"><li>Event-Based Light Field Acquisition with Continuous Risley-Prism Scanning<span>Naoki Fujieda, Akihiro Higaki, Kazuya Kitano, Takuya Funatomi, Yuki Fujimura, Yasuhiro Mukaigawa</span></li><li>Projector Time Map Calibration for Event-based Structured Light<span>Buu-Hoang-Lam Le, Kota Mizutani, Shohei Nobuhara</span></li><li>EVpocket: Portable Multimodal Event Capture and On-Phone Processing<span>Qingyu Wang, Xingzhen Song, Kaihang Zhang, Kaixu Chen, Zihang Xie, Masato Tsukada</span></li><li>Rate as a Feature, Not a Nuisance: Curriculum FiLM Training for Event-Based Graph Neural Networks<span>Kavyansh Tyagi, Andreas Ziegler</span></li><li>Tight Learned Event-Inertial Odometry (TLEIO): a Transformer-Based Architecture for End-to-End Motion from Event Streams<span>Matteo Cascone, David Jensen, Alessandro Pirini, Angelo Stefanini, Pietro Venè, Marta Tintore Gazulla, Javier Hidalgo-Carrió</span></li><li>Reference-State-Based Online 2-D Non-Rigid Displacement Field Estimation for Event-Based Visuo-tactile Sensing<span>Yoshiki Mori, Sosa Hashimoto, Yasuyuki Fujii, Nobutaka Shimada</span></li><li>Towards Event-Based Ocular Refraction Tracking: An Accommodation-Informed Simulation Framework and Evaluation<span>Yuichi Hiroi, Yuta Itoh</span></li><li>Real-Time Frame-Free Ball Tracking with Event Cameras<span>Amika Hori, Hideo Saito, Masahiro Yamaguchi, Kyota Higa, Katsutoshi Masai</span></li></ol><p>All eight papers will also be presented as posters during the 10:20–10:50 session in Room 1003. Q&amp;A will take place during the poster session.</p><div class="box"><strong>Poster preparation</strong><p>Please review the <a href="https://accv2026.org/poster-preparation-and-printing/">official ACCV 2026 poster preparation guidelines</a>. Maximum size: 1,727.2 mm (W) × 1,066.8 mm (H), landscape orientation.</p></div></section>
-<section id="speakers"><h2>Invited speakers</h2>
-<article class="speaker"><div class="speaker-head"><img src="golyanik.jpg" alt="Portrait of Vladislav Golyanik" width="112" height="112" loading="lazy" onerror="this.remove()"><div><div class="eyebrow">Keynote 1 · 10:50–11:25</div><h3>Dr. Vladislav Golyanik</h3></div></div><p class="meta">Max Planck Institute for Informatics, Germany · <a href="https://people.mpi-inf.mpg.de/~golyanik/">Homepage</a></p><p class="talk">Event-based 4D Computer Vision</p><h4>Abstract</h4><p>4D computer vision relies on visual observations to study how 3D scenes change over time. It brings together several ingredients, each with its own challenges. This talk will motivate event cameras in 4D vision and argue that they can be efficiently used to address some of the open challenges in the field, leading to lower method latency, reduced computation and greater robustness under various lighting conditions. Since asynchronous event streams are substantially different from synchronous image frames, specialised techniques and neural models are required to leverage them under different assumptions for 3D reconstruction, 3D tracking and novel-view rendering of non-rigid scenes. We will also discuss event-based methods for head-mounted devices with event cameras and highlight other related research trends.</p><h4>Biography</h4><p>Vladislav Golyanik leads the 4D and Quantum Vision research group in the Visual Computing and Artificial Intelligence (VCAI) Department at the Max Planck Institute (MPI) for Informatics, Germany, where he is a senior researcher. He is also a Saarland University Associate Fellow and a guest lecturer at Keio University in Yokohama, Japan. In 2026, he served as acting professor (W3) of Visual AI for Extended Reality at Bielefeld University in Germany. Vladislav&rsquo;s research focuses on machine learning for visual and multimodal computing. He received his doctorate in informatics from the University of Kaiserslautern, Germany, in 2019. Before joining MPI for Informatics as a postdoctoral researcher, he was a visiting fellow at NVIDIA in San Jose, USA, and at the Institute of Robotics and Industrial Informatics in Barcelona, Spain.</p></article>
-<article class="speaker"><div class="speaker-head"><img src="shiba.jpg" alt="Portrait of Shintaro Shiba" width="112" height="112" loading="lazy" onerror="this.remove()"><div><div class="eyebrow">Keynote 2 · 11:25–12:00</div><h3>Dr. Shintaro Shiba</h3></div></div><p class="meta">The University of Tokyo, Japan · <a href="https://shibashintaro.com/">Homepage</a></p><p class="talk">The Motion Estimation Trilemma: Balancing Accuracy, Speed, and Compute in Event Vision</p><h4>Abstract</h4><p>Event cameras combine microsecond temporal resolution, high dynamic range, and low power consumption. These properties make them well suited to tracking rapid motion under challenging lighting conditions. Estimating optical flow from a stream of events, however, requires balancing accuracy, response time, and computational cost. Recent deep learning methods achieve high accuracy on standard benchmarks, but many process events in batches, giving up some of the benefits of sparse, asynchronous sensing. Lightweight event-driven algorithms can respond within microseconds, but noise and ambiguous local motion can limit their accuracy in complex scenes. In this talk, I will survey approaches to event-based optical flow through the lens of these trade-offs. I will then present our group&rsquo;s latest research on how algorithm design and hardware acceleration can improve that balance.</p><h4>Biography</h4><p>Shintaro Shiba is a Project Lecturer (Junior Associate Professor) in the Department of Electrical Engineering and Information Systems at the University of Tokyo. He leads a research group focused on hardware and software co-design for event-driven edge AI systems. He earned a master&rsquo;s degree in cognitive neuroscience from the University of Tokyo and a Ph.D. in engineering from Keio University, Japan, jointly with Technische Universität Berlin, Germany. His research on the theory and applications of event-based vision has earned him the 14th Ikushi Prize from the Japan Society for the Promotion of Science and the 39th Advanced Technology Award from Sankei Newspaper Ltd. His industry experience includes roles as a research scientist and technical lead in vision AI at Woven by Toyota and Toyota Motor Corporation.</p></article>
-<article class="speaker"><div class="speaker-head"><img src="guo.jpg" alt="Portrait of Shuang Guo" width="112" height="112" loading="lazy" onerror="this.remove()"><div><div class="eyebrow">Keynote 3 · 12:00–12:35</div><h3>Dr. Shuang Guo</h3></div></div><p class="meta">Technische Universität Berlin, Germany · <a href="https://shuang1997.github.io/">Homepage</a></p><p class="talk">Event-based Vision: from perception to planning and control</p><h4>Abstract</h4><p>Event cameras offer new opportunities for robotic vision thanks to their high temporal resolution, high dynamic range and low latency. However, their unconventional and motion-dependent data require us to rethink traditional computer vision approaches. In this talk, I will present our recent research on event-based vision, starting from model-based approaches for camera motion estimation, bundle adjustment, and scene reconstruction, and moving toward unsupervised learning of optical flow, image intensity, and depth. I will also discuss continuous-time 3D perception with frames and events, as well as the generalization of vision algorithms across different event cameras. Finally, I will explore how the motion-dependent nature of event cameras opens up new opportunities for active perception, planning, and control, where perception not only informs action, but action also improves perception.</p><h4>Biography</h4><p>Shuang Guo is a postdoctoral researcher at Technische Universität Berlin (TU Berlin), where he received his D.Eng. in Electrical Engineering and Computer Science in December 2025 under the supervision of Prof. Guillermo Gallego. His research interests include event-based vision, multi-modal robotic visual perception, and neuromorphic AI. His work has been published in IEEE T-RO, IEEE T-PAMI, ECCV, and ICCV (Highlight). He is a 2026 Best PhD Thesis Finalist of Robotics Institute Germany (RIG) and has served as an Associate Editor for IEEE Robotics and Automation Letters (RA-L) since 2026.</p></article>
+<svg class="sprite" aria-hidden="true"><defs>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3L18.7 8 12 11.7 5.3 8 12 4.3ZM5 9.7l6 3.4v6.6l-6-3.3V9.7Zm8 10v-6.6l6-3.4v6.7l-6 3.3Z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></symbol>
+<symbol id="i-ball" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm7.9 9h-3a12.5 12.5 0 0 0-2.3-6.6A8 8 0 0 1 19.9 11ZM12 4.2c1.3 1.5 2.7 3.8 2.9 6.8H9.1c.2-3 1.6-5.3 2.9-6.8ZM9.4 4.4A12.5 12.5 0 0 0 7.1 11h-3a8 8 0 0 1 5.3-6.6ZM4.1 13h3a12.5 12.5 0 0 0 2.3 6.6A8 8 0 0 1 4.1 13Zm7.9 6.8c-1.3-1.5-2.7-3.8-2.9-6.8h5.8c-.2 3-1.6 5.3-2.9 6.8Zm2.6-.2a12.5 12.5 0 0 0 2.3-6.6h3a8 8 0 0 1-5.3 6.6Z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3Z"/></symbol>
+<symbol id="i-run" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m10.5 7.5 4 1.2 2 3.3H20v2h-4.6l-1.5-2.4-1.3 3.6 3 2.4V22h-2v-3.4l-3.2-2.5L9 22H6.9l3.3-9.2-1.6.7V16h-2v-3.9l3.9-4.6Z"/></symbol>
+<symbol id="i-ar" viewBox="0 0 24 24"><path d="M3 7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-3.2l-1.6-2.4a1.4 1.4 0 0 0-2.4 0L9.2 18H6a3 3 0 0 1-3-3V7Zm5 2.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 5C6.5 5 2.7 9.4 1.5 12c1.2 2.6 5 7 10.5 7s9.3-4.4 10.5-7C21.3 9.4 17.5 5 12 5Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></symbol>
+<symbol id="i-arm" viewBox="0 0 24 24"><path d="M5 20h10v2H5v-2Zm4-2h2v-5.6l5.3-3.1 1.7 1 2-3.4-3.5-2-1.6 1-1.7-1a2.5 2.5 0 1 0-1.4 1.6L13 7.4 9 9.7V18Z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7L12 2Zm6.5 13 1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5Z"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V22l4-2 4 2v-7.3A7 7 0 0 0 12 2Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-8 5.3-8-5.3ZM5.8 7 12 11.1 18.2 7H5.8Z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3ZM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap nav">
+<a class="brand" href="#top">Hideo Saito<span>.</span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+<nav id="menu" aria-label="Main"><a href="#about">About</a><a href="#publications">Publications</a><a href="#appointments">Appointments</a><a href="#honors">Honors &amp; Service</a><a href="#students">Students</a><a href="#contact">Contact</a></nav>
+</div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+<div class="wrap hero-grid">
+<img class="portrait" src="assets/portrait.jpg" width="800" height="800" alt="Portrait of Hideo Saito">
+<div class="hero-text">
+<p class="eyebrow"><svg aria-hidden="true"><use href="#i-pin"/></svg>Yokohama, Japan · Keio University</p>
+<h1>Hideo Saito <span class="degree">Ph.D.</span></h1>
+<p class="jp" lang="ja">斎藤 英雄</p>
+<p class="role">Professor, Department of Information and Computer Science, Keio University</p>
+<p class="role-sub">Head, Hyper Vision Research Laboratory (HVRL) · Group Leader, Keio AI Research Center (KGRI)</p>
+<ul class="tags" aria-label="Research interests"><li>Computer vision</li><li>Mixed &amp; augmented reality</li><li>Event-based vision</li><li>Sports &amp; surgical video</li></ul>
+<div class="actions"><a class="btn primary" href="#publications">Publications</a><a class="btn" href="https://scholar.google.com/citations?user=JU9x-bcAAAAJ" target="_blank" rel="noopener">Google Scholar <svg aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn" href="https://orcid.org/0000-0002-2421-9862" target="_blank" rel="noopener">ORCID <svg aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn" href="https://hvrl.ics.keio.ac.jp/" target="_blank" rel="noopener">HVRL <svg aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn" href="mailto:hs@keio.jp">Email</a></div>
+</div>
+</div>
 </section>
-<section id="organizers"><h2>Organizers</h2><div class="people"><p><strong>Takuya Funatomi</strong><br>Kyoto University, Japan<br><a href="mailto:funatomi.takuya.2c@kyoto-u.ac.jp">funatomi.takuya.2c@kyoto-u.ac.jp</a></p><p><strong>Mariko Isogawa</strong><br>Keio University, Japan<br><a href="mailto:mariko.isogawa@keio.jp">mariko.isogawa@keio.jp</a></p><p><strong>Shohei Nobuhara</strong><br>Kyoto Institute of Technology, Japan<br><a href="mailto:nob@kit.ac.jp">nob@kit.ac.jp</a></p><p><strong>Hideo Saito</strong> · Primary contact<br>Keio University, Japan<br><a href="mailto:hs@keio.jp">hs@keio.jp</a></p></div><h3>Program committee</h3><ul><li>Andreu Girbau-Xalabarder (Denso IT Lab)</li><li>Shuang Guo (Technische Universität Berlin)</li><li>Shun Kaizu (Sony Semiconductor Solutions)</li><li>Yunfan Lu (Hong Kong University of Science and Technology)</li><li>Katsutoshi Masai (Kyushu University)</li><li>Ikuhisa Mitsugami (Ritsumeikan University)</li><li>Jun Nagata (Denso IT Laboratory)</li><li>Takuya Nakabayashi (Keio University)</li><li>Takahiro Okabe (Okayama University)</li><li>Ken Sakurada (Osaka University)</li><li>Yusuke Sekikawa (Denso IT Lab)</li><li>Keita Takahashi (Nagoya University)</li><li>Tsuyoshi Takatani (University of Tsukuba)</li><li>Masahiro Yamaguchi (NEC Corporation)</li><li>Andreas Ziegler (University of Toronto)</li></ul><h3>Supporting organizations</h3><ul><li><strong><a href="https://www.ieice.org/iss/prmu/jpn/">IEICE-PRMU</a></strong> — Technical Committee on Pattern Recognition and Media Understanding, The Institute of Electronics, Information and Communication Engineers</li><li><strong><a href="https://cvim.ipsj.or.jp/">IPSJ-CVIM</a></strong> — Special Interest Group on Computer Vision and Image Media, Information Processing Society of Japan</li></ul></section>
-<section id="topics"><h2>About the workshop</h2><p>Event-based cameras (neuromorphic sensors) represent a fundamental paradigm shift in computer vision. Unlike conventional frame-based cameras that capture static scenes at fixed intervals, event cameras respond asynchronously to per-pixel illumination changes with microsecond temporal resolution, exceptional high dynamic range (HDR &gt; 120 dB), and minimal power consumption.</p><p>The demand for real-time computer vision in challenging, dynamic environments is expanding rapidly across applications like autonomous driving under extreme lighting, ultra-high-speed robotics, high-dynamic sports analysis, next-generation human-computer interaction (HCI), and resource-constrained edge computing. Traditional frame-based approaches face severe bottlenecks in these domains due to motion blur, high latency, and massive data redundancy.</p><p>AECV 2026 aims to bridge the gap between neuromorphic hardware and state-of-the-art CV algorithms, serving as a venue for discussions around modern deep learning foundations and real-world multi-modal fusion. This is the inaugural event-based vision workshop at ACCV, hosted in Japan, a country playing a pioneering role in the global semiconductor and advanced imaging sensor industries.</p><h3>Topics of interest</h3><ul><li>Low-latency and high-speed algorithms for novel event-based application systems (e.g., autonomous driving, high-speed robotics, drones, sports analysis, and human-computer interactions)</li><li>Exploration of novel sensing modalities and unconventional targets utilizing event-based vision (e.g., microscopic imaging, fluid dynamics, vibration analysis, and biomedical sensing)</li><li>Event-based 3D reconstruction, SLAM, and 4D dynamic tracking</li><li>High-speed object detection, tracking, and action recognition</li><li>Bio-inspired vision and Spiking Neural Networks (SNNs)</li><li>Multi-modal sensor fusion (Event + RGB, Event + LiDAR/IMU)</li><li>Event-based image restoration, frame synthesis, and de-blurring</li><li>Computational photography and advanced optics with neuromorphic sensors</li><li>Edge-AI and low-power hardware deployment for event data</li><li>New benchmarks, large-scale datasets, and high-fidelity simulators</li></ul></section>
-<section id="submissions"><h2>Submission tracks</h2><p>AECV 2026 implements a structured three-track submission system to accommodate diverse types of research contributions.</p><h3>Track 1 — Standard Full Paper Track (ACCV Proceedings)</h3><p>Complete, original, and unpublished research. Submissions must follow the exact same format and style guidelines as the ACCV 2026 main conference and undergo double-blind peer review. Accepted papers are published in the official ACCV 2026 Workshop Proceedings (Springer LNCS series).</p><h3>Track 2 — ACCV 2026 Main Conference Following Track (ACCV Proceedings)</h3><p>For papers previously submitted to the ACCV 2026 main conference but not accepted. Authors submit their original manuscript along with the official review comments (and a revision summary, if revised) for evaluation by the workshop committee. The ACCV 2026 main conference notification is September 20, 2026, so authors have until the Track 2 submission deadline of September 30, 2026 to prepare their submission.</p><h3>Track 3 — Transactions Co-Review Track (IEICE Transactions)</h3><p>Using the <a href="https://globals.ieice.org/en_transactions/information">IEICE-ISS Symposium and Transactions Concurrent Review System</a>, authors submit full-length manuscripts in standard IEICE Transactions format; accepted authors are automatically granted a presentation slot in AECV 2026.</p><h3>Submission instructions</h3><div class="box"><strong>Tracks 1 and 2 · ACCV Proceedings</strong><p>Except for the workshop-specific schedule listed below, all submission requirements — paper length, formatting, templates, double-blind anonymity rules, and supplementary material — are identical to the <a href="https://accv2026.org/submissions/author-guidelines/">ACCV 2026 Author Guidelines</a>.</p><p><strong>Track 2 submissions must additionally include the official ACCV 2026 main conference reviews and, if the manuscript was revised, a short revision summary.</strong></p><p><a href="https://openreview.net/group?id=afcv.org/ACCV/2026/Workshop/AECV">Submit via OpenReview</a></p><p><strong>OpenReview profiles are required in advance.</strong> Every author must have an active OpenReview profile at submission. New profiles without an institutional email undergo moderation that can take up to two weeks; profiles created with an institutional email are activated automatically.</p></div><div class="box"><strong>Track 3 · IEICE Transactions Co-Review</strong><p>Prepare your manuscript in accordance with the <a href="https://www.ieice.org/eng/shiori/mokuji_iss.html">IEICE Information for Authors</a> for IEICE Transactions on Information and Systems. The format and LaTeX/Word style files are specified in <a href="https://www.ieice.org/eng/shiori/page2_iss.html#3-3">Section 3.3</a>. Accepted papers are subject to the prescribed <a href="https://www.ieice.org/eng/shiori/page2_iss.html#5">IEICE publication charges</a>.</p><p>Submit through the IEICE-ISS Symposium and Transactions Concurrent Review System via the <a href="https://review.ieice.org/regist/regist_baseinfo_e.aspx">submission registration page</a>. After entering the required author and manuscript information, select: <code>【Special DC】ISS Symposium (AECV2026) and Transactions Concurrent Review System（Deadline：September 15, 2026）</code>.</p></div></section>
-<section id="dates"><h2>Important dates</h2><div class="table-scroll"><table><thead><tr><th scope="col">Milestone</th><th scope="col">Track 1</th><th scope="col">Track 2</th><th scope="col">Track 3</th></tr></thead><tbody><tr><th scope="row">Submission deadline</th><td>September 19</td><td>September 30</td><td>September 15<br>(No extension)</td></tr><tr><th scope="row">1st notification</th><td>—</td><td>—</td><td>October 15</td></tr><tr><th scope="row">Revision deadline</th><td>—</td><td>—</td><td>November 1</td></tr><tr><th scope="row">Final notification</th><td>October 15</td><td>October 15</td><td>November 20</td></tr><tr><th scope="row">Camera-ready deadline</th><td>October 27<br>(No extension)</td><td>October 27<br>(No extension)</td><td>December 10</td></tr></tbody></table></div><p>All dates are in 2026. All deadlines are 11:59 PM (JST, UTC+9). The schedule is aligned with the ACCV 2026 main conference camera-ready deadline (October 27, no extension); other dates may shift if the overall conference timeline allows.</p><div class="box notice"><strong>Deadlines are in JST (UTC+9), not AoE.</strong><p>Each deadline closes at 11:59 PM JST on the listed date — about 21 hours earlier than AoE on the same date, so under the AoE convention please plan as if it were one day earlier.</p><p>Example: September 15, 11:59 PM JST = 14:59 UTC · 16:59 CEST · 10:59 EDT · 07:59 PDT · 02:59 AoE (September 15).</p></div></section>
-</main><footer><div class="wrap"><p>For inquiries, contact <strong>Hideo Saito</strong> at <a href="mailto:hs@keio.jp">hs@keio.jp</a>.</p><p class="small">AECV 2026 · ACCV 2026 Workshop · Osaka, Japan</p></div></footer>
-</body></html>
+
+<section class="section" id="about">
+<div class="wrap two-col">
+<div><h2>About me</h2></div>
+<div class="prose">
+<p>I am a Professor in the Department of Information and Computer Science, Faculty of Science and Technology, Keio University, Japan, where I lead the <a href="https://hvrl.ics.keio.ac.jp/" target="_blank" rel="noopener">Hyper Vision Research Laboratory (HVRL)</a>.</p>
+<p>I currently serve as Chair of the School of Informatics, Management and Human Sciences in the Graduate School of Science and Technology, and as a Group Leader at the Keio AI Research Center, Keio University Global Research Institute (KGRI).</p>
+</div>
+</div>
+</section>
+
+<section class="section alt" id="publications">
+<div class="wrap">
+<div class="sec-head"><div><h2>Selected Papers</h2><p class="muted">Selected peer-reviewed papers from recent years. The complete list is available on <a href="https://scholar.google.com/citations?user=JU9x-bcAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p></div></div>
+<div class="filters" role="group" aria-label="Filter by year"><button class="chip is-active" data-filter="all" aria-pressed="true">All <span>42</span></button><button class="chip" data-filter="2026" aria-pressed="false">2026 <span>9</span></button><button class="chip" data-filter="2025" aria-pressed="false">2025 <span>15</span></button><button class="chip" data-filter="2024" aria-pressed="false">2024 <span>10</span></button><button class="chip" data-filter="2023" aria-pressed="false">2023 <span>8</span></button></div>
+<div class="pubs" id="pub-list">
+<article class="pub" data-year="2026" data-type="Conference">
+<div class="pub-art t-human" aria-hidden="true"><svg><use href="#i-run"/></svg><span>Human motion</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-conference">Conference</span><span class="year">2026</span></div>
+<h3>Ground Reaction Inertial Poser: Physics-based Human Motion Capture from Sparse IMUs and Insole Pressure Sensors</h3><p class="authors">R. Hori, J.-T. Song, Z. Luo, J. Cao, S. Shin, <strong class="me">H. Saito</strong>, K. Kitani</p><p class="venue"><strong>CVPR 2026</strong></p></div></article>
+<article class="pub" data-year="2026" data-type="Conference">
+<div class="pub-art t-learning" aria-hidden="true"><svg><use href="#i-spark"/></svg><span>Learning</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-conference">Conference</span><span class="year">2026</span></div>
+<h3>Learning from Synthetic Data via Provenance-Based Input Gradient Guidance</h3><p class="authors">K. Nagano, R. Fujii, R. Hachiuma, F. Sato, T. Sekii, <strong class="me">H. Saito</strong></p><p class="venue"><strong>CVPR 2026</strong></p></div></article>
+<article class="pub" data-year="2026" data-type="Conference">
+<div class="pub-art t-3d" aria-hidden="true"><svg><use href="#i-cube"/></svg><span>3D vision</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-conference">Conference</span><span class="year">2026</span></div>
+<h3>Profile-Specific 3DMM Regression from a Single Lateral Face Image</h3><p class="authors">T. Kanaya, <strong class="me">H. Saito</strong></p><p class="venue"><strong>CVPR 2026</strong></p></div></article>
+<article class="pub" data-year="2026" data-type="Workshop">
+<div class="pub-art t-sports" aria-hidden="true"><svg><use href="#i-ball"/></svg><span>Sports</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-workshop">Workshop</span><span class="year">2026</span></div>
+<h3>3D Reconstruction of American Football Game Situations from Handheld Monocular Video</h3><p class="authors">K. Sawafuji, R. Otsubo, D. Mikami, <strong class="me">H. Saito</strong></p><p class="venue"><strong>CVPR W 2026</strong> · CVSports Workshop</p></div></article>
+<article class="pub" data-year="2026" data-type="Conference">
+<div class="pub-art t-3d" aria-hidden="true"><svg><use href="#i-cube"/></svg><span>3D vision</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-conference">Conference</span><span class="year">2026</span></div>
+<h3>MSVS: Multi-Shell Viewpoint Sampling for Comprehensive Evaluation of 3D Watermarking</h3><p class="authors">T. Matsubara, L. Yao, C. Huang, M. Pan, <strong class="me">H. Saito</strong></p><p class="venue"><strong>ICASSP 2026</strong></p></div></article>
+<article class="pub" data-year="2026" data-type="Conference">
+<div class="pub-art t-3d" aria-hidden="true"><svg><use href="#i-cube"/></svg><span>3D vision</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-conference">Conference</span><span class="year">2026</span></div>
+<h3>Efficient Detailing and Update of 3D Gaussian Splatting from Feed-Forward Models’ Prediction</h3><p class="authors">A. Sawada, M. Nakanoya, D. Kanetomo, T. Hosoi, <strong class="me">H. Saito</strong></p><p class="venue"><strong>IROS 2026</strong></p></div></article>
+<article class="pub" data-year="2026" data-type="Workshop">
+<div class="pub-art t-mixed" aria-hidden="true"><svg><use href="#i-ar"/></svg><span>Mixed reality</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-workshop">Workshop</span><span class="year">2026</span></div>
+<h3>Real-Time Dynamic Digital Twin Generation Using Multiple First-Person Views</h3><p class="authors">H. Yazaki, S. Hirokawa, R. Hori, <strong class="me">H. Saito</strong>, A. Sawada, M. Nakanoya</p><p class="venue"><strong>IEEE VR W 2026</strong> · 4th Workshop on Seamless Reality (WSR)</p></div></article>
+<article class="pub" data-year="2026" data-type="Workshop">
+<div class="pub-art t-sports" aria-hidden="true"><svg><use href="#i-ball"/></svg><span>Sports</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-workshop">Workshop</span><span class="year">2026</span></div>
+<h3>Preliminary Exploration of Sonification for Spatial Augmentation of Ball-Approach Dynamics and Timing in Tennis</h3><p class="authors">K. Masai, <strong class="me">H. Saito</strong></p><p class="venue"><strong>IEEE VR W 2026</strong> · 4th Workshop on Seamless Reality (WSR)</p></div></article>
+<article class="pub is-extra" data-year="2026" data-type="Article">
+<div class="pub-art t-3d" aria-hidden="true"><svg><use href="#i-cube"/></svg><span>3D vision</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-article">Article</span><span class="year">2026</span></div>
+<h3>3D Gaussian Reference Parts for Robust Free-Viewpoint Visual Inspection</h3><p class="authors">K. Ito, S. Ueda, S. Mori, J. Sugano, H. Adachi, <strong class="me">H. Saito</strong></p><p class="venue"><em>Article</em></p></div></article>
+<article class="pub is-extra" data-year="2025" data-type="Conference">
+<div class="pub-art t-human" aria-hidden="true"><svg><use href="#i-run"/></svg><span>Human motion</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-conference">Conference</span><span class="year">2025</span></div>
+<h3>Towards Predicting Any Human Trajectory In Context</h3><p class="authors">R. Fujii, <strong class="me">H. Saito</strong>, R. Hachiuma</p><p class="venue"><strong>NeurIPS 2025</strong></p></div></article>
+<article class="pub is-extra" data-year="2025" data-type="Conference">
+<div class="pub-art t-mixed" aria-hidden="true"><svg><use href="#i-ar"/></svg><span>Mixed reality</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-conference">Conference</span><span class="year">2025</span></div>
+<h3>IntelliCap: Intelligent Guidance for Consistent View Sampling</h3><p class="authors">A. Yasunaga, <strong class="me">H. Saito</strong>, D. Schmalstieg, S. Mori</p><p class="venue"><strong>ISMAR 2025</strong></p></div></article>
+<article class="pub is-extra" data-year="2025" data-type="Conference">
+<div class="pub-art t-medical" aria-hidden="true"><svg><use href="#i-plus"/></svg><span>Medical</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-conference">Conference</span><span class="year">2025</span></div>
+<h3>Occlusion-Free 4D Gaussians for Open Surgery Videos Using Multi-Camera Shadowless Lamps</h3><p class="authors">Y. Kato, S. Mori, <strong class="me">H. Saito</strong>, Y. Takatsume, H. Kajita, M. Isogawa</p><p class="venue"><strong>MICCAI 2025</strong></p></div></article>
+<article class="pub is-extra" data-year="2025" data-type="Conference">
+<div class="pub-art t-human" aria-hidden="true"><svg><use href="#i-run"/></svg><span>Human motion</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-conference">Conference</span><span class="year">2025</span></div>
+<h3>CrowdMAC: Masked Crowd Density Completion for Robust Crowd Density Forecasting</h3><p class="authors">R. Fujii, R. Hachiuma, <strong class="me">H. Saito</strong></p><p class="venue"><strong>WACV 2025</strong></p></div></article>
+<article class="pub is-extra" data-year="2025" data-type="Conference">
+<div class="pub-art t-event" aria-hidden="true"><svg><use href="#i-bolt"/></svg><span>Event vision</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-conference">Conference</span><span class="year">2025</span></div>
+<h3>Dense Depth from Event Focal Stack</h3><p class="authors">K. Horikawa, M. Isogawa, <strong class="me">H. Saito</strong>, S. Mori</p><p class="venue"><strong>WACV 2025</strong></p></div></article>
+<article class="pub is-extra" data-year="2025" data-type="Workshop">
+<div class="pub-art t-learning" aria-hidden="true"><svg><use href="#i-spark"/></svg><span>Learning</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-workshop">Workshop</span><span class="year">2025</span></div>
+<h3>Human Preference-Aligned Concept Customization Benchmark via Decomposed Evaluation</h3><p class="authors">R. Ishikawa, R. Fujii, <strong class="me">H. Saito</strong>, R. Hachiuma</p><p class="venue"><strong>ICCV W 2025</strong></p></div></article>
+<article class="pub is-extra" data-year="2025" data-type="Workshop">
+<div class="pub-art t-sports" aria-hidden="true"><svg><use href="#i-ball"/></svg><span>Sports</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-workshop">Workshop</span><span class="year">2025</span></div>
+<h3>Human Mesh Reconstruction of Sports Players with Multiple Dynamic Cameras</h3><p class="authors">Y. Hokari, R. Hori, <strong class="me">H. Saito</strong></p><p class="venue"><strong>CVPR W 2025</strong> · CVSports Workshop</p></div></article>
+<article class="pub is-extra" data-year="2025" data-type="Journal">
+<div class="pub-art t-medical" aria-hidden="true"><svg><use href="#i-plus"/></svg><span>Medical</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-journal">Journal</span><span class="year">2025</span></div>
+<h3>EgoSurgery-HTS: A Dataset for Egocentric Hand–Tool Segmentation in Open Surgery Videos</h3><p class="authors">N. Darjana, R. Fujii, <strong class="me">H. Saito</strong>, H. Kajita</p><p class="venue"><strong>HTL 2025</strong> · Healthcare Technology Letters</p></div></article>
+<article class="pub is-extra" data-year="2025" data-type="Workshop">
+<div class="pub-art t-sports" aria-hidden="true"><svg><use href="#i-ball"/></svg><span>Sports</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-workshop">Workshop</span><span class="year">2025</span></div>
+<h3>Real-Time Ball Tracking and Action Classification using an Event Camera</h3><p class="authors">M. Yamane, M. Yamaguchi, K. Higa, R. Fujiwara, <strong class="me">H. Saito</strong></p><p class="venue"><strong>MMSports 2025</strong> · ACM MM Workshop</p></div></article>
+<article class="pub is-extra" data-year="2025" data-type="Workshop">
+<div class="pub-art t-sports" aria-hidden="true"><svg><use href="#i-ball"/></svg><span>Sports</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-workshop">Workshop</span><span class="year">2025</span></div>
+<h3>Players Tracking and Identification for Minimap Generation in American Football</h3><p class="authors">R. Otsubo, K. Ishii, <strong class="me">H. Saito</strong></p><p class="venue"><strong>MMSports 2025</strong> · ACM MM Workshop</p></div></article>
+<article class="pub is-extra" data-year="2025" data-type="Workshop">
+<div class="pub-art t-sports" aria-hidden="true"><svg><use href="#i-ball"/></svg><span>Sports</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-workshop">Workshop</span><span class="year">2025</span></div>
+<h3>Hand Held Multi-Object Tracking Dataset in American Football</h3><p class="authors">R. Otsubo, K. Sawafuji, <strong class="me">H. Saito</strong></p><p class="venue"><strong>MMSports 2025</strong> · ACM MM Workshop</p></div></article>
+<article class="pub is-extra" data-year="2025" data-type="Workshop">
+<div class="pub-art t-sports" aria-hidden="true"><svg><use href="#i-ball"/></svg><span>Sports</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-workshop">Workshop</span><span class="year">2025</span></div>
+<h3>Real-Time Event-Based Tennis Ball Tracking for Augmented Training</h3><p class="authors">K. Masai, <strong class="me">H. Saito</strong></p><p class="venue"><strong>ISMAR-Adjunct 2025</strong></p></div></article>
+<article class="pub is-extra" data-year="2025" data-type="Article">
+<div class="pub-art t-mixed" aria-hidden="true"><svg><use href="#i-ar"/></svg><span>Mixed reality</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-article">Article</span><span class="year">2025</span></div>
+<h3>User-in-the-Loop View Sampling with Error Peaking Visualization</h3><p class="authors">A. Yasunaga, <strong class="me">H. Saito</strong>, S. Mori</p><p class="venue"><em>Article</em></p></div></article>
+<article class="pub is-extra" data-year="2025" data-type="Article">
+<div class="pub-art t-human" aria-hidden="true"><svg><use href="#i-run"/></svg><span>Human motion</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-article">Article</span><span class="year">2025</span></div>
+<h3>Gait Inertial Poser (GIP): Gait-Aware Human Motion Capture Using Shoe-Embedded IMUs</h3><p class="authors">R. Hori, H. Deguchi, T. Maruyama, M. Tada, <strong class="me">H. Saito</strong></p><p class="venue"><em>Article</em></p></div></article>
+<article class="pub is-extra" data-year="2025" data-type="Article">
+<div class="pub-art t-event" aria-hidden="true"><svg><use href="#i-bolt"/></svg><span>Event vision</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-article">Article</span><span class="year">2025</span></div>
+<h3>Instant Slow-Motion Visualization of High-Speed Phenomena Based on Event Camera</h3><p class="authors">K. Matsunaga, K. Masai, <strong class="me">H. Saito</strong></p><p class="venue"><em>Article</em></p></div></article>
+<article class="pub is-extra" data-year="2024" data-type="Conference">
+<div class="pub-art t-egocentric" aria-hidden="true"><svg><use href="#i-eye"/></svg><span>Egocentric</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-conference">Conference</span><span class="year">2024</span></div>
+<h3>Multimodal Cross-Domain Few-Shot Learning for Egocentric Action Recognition</h3><p class="authors">M. Hatano, R. Hachiuma, R. Fujii, <strong class="me">H. Saito</strong></p><p class="venue"><strong>ECCV 2024</strong></p></div></article>
+<article class="pub is-extra" data-year="2024" data-type="Conference">
+<div class="pub-art t-medical" aria-hidden="true"><svg><use href="#i-plus"/></svg><span>Medical</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-conference">Conference</span><span class="year">2024</span></div>
+<h3>EgoSurgery-Phase: A Dataset of Surgical Phase Recognition from Egocentric Open Surgery Videos</h3><p class="authors">R. Fujii, M. Hatano, <strong class="me">H. Saito</strong>, H. Kajita</p><p class="venue"><strong>MICCAI 2024</strong></p></div></article>
+<article class="pub is-extra" data-year="2024" data-type="Conference">
+<div class="pub-art t-robotics" aria-hidden="true"><svg><use href="#i-arm"/></svg><span>Robotics</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-conference">Conference</span><span class="year">2024</span></div>
+<h3>Visuo-Tactile Zero-Shot Object Recognition with Vision-Language Model</h3><p class="authors">S. Ueda, A. Hashimoto, M. Hamaya, K. Tanaka, <strong class="me">H. Saito</strong></p><p class="venue"><strong>IROS 2024</strong></p></div></article>
+<article class="pub is-extra" data-year="2024" data-type="Conference">
+<div class="pub-art t-event" aria-hidden="true"><svg><use href="#i-bolt"/></svg><span>Event vision</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-conference">Conference</span><span class="year">2024</span></div>
+<h3>E2GS: Event Enhanced Gaussian Splatting</h3><p class="authors">H. Deguchi, M. Masuda, T. Nakabayashi, <strong class="me">H. Saito</strong></p><p class="venue"><strong>ICIP 2024</strong></p></div></article>
+<article class="pub is-extra" data-year="2024" data-type="Conference">
+<div class="pub-art t-medical" aria-hidden="true"><svg><use href="#i-plus"/></svg><span>Medical</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-conference">Conference</span><span class="year">2024</span></div>
+<h3>Weakly Semi-Supervised Tool Detection in Minimally Invasive Surgery Videos</h3><p class="authors">R. Fujii, R. Hachiuma, <strong class="me">H. Saito</strong></p><p class="venue"><strong>ICASSP 2024</strong></p></div></article>
+<article class="pub is-extra" data-year="2024" data-type="Workshop">
+<div class="pub-art t-sports" aria-hidden="true"><svg><use href="#i-ball"/></svg><span>Sports</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-workshop">Workshop</span><span class="year">2024</span></div>
+<h3>Time-consistent Ball Tracking and Spin Estimation with Event Camera</h3><p class="authors">K. Sato, T. Nakabayashi, M. Yamaguchi, K. Higa, R. Fujiwara, <strong class="me">H. Saito</strong></p><p class="venue"><strong>MMSports 2024</strong></p></div></article>
+<article class="pub is-extra" data-year="2024" data-type="Journal">
+<div class="pub-art t-event" aria-hidden="true"><svg><use href="#i-bolt"/></svg><span>Event vision</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-journal">Journal</span><span class="year">2024</span></div>
+<h3>EventPointMesh: Human Mesh Recovery Solely from Event Point Clouds</h3><p class="authors">R. Hori, M. Isogawa, D. Mikami, <strong class="me">H. Saito</strong></p><p class="venue"><em>Journal</em> · Vol. 31, No. 9</p></div></article>
+<article class="pub is-extra" data-year="2024" data-type="Workshop">
+<div class="pub-art t-egocentric" aria-hidden="true"><svg><use href="#i-eye"/></svg><span>Egocentric</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-workshop">Workshop</span><span class="year">2024</span></div>
+<h3>EMAG: Ego-Motion Aware and Generalizable 2D Hand Forecasting from Egocentric Videos</h3><p class="authors">M. Hatano, R. Hachiuma, <strong class="me">H. Saito</strong></p><p class="venue"><strong>ECCV W 2024</strong></p></div></article>
+<article class="pub is-extra" data-year="2024" data-type="Workshop">
+<div class="pub-art t-sports" aria-hidden="true"><svg><use href="#i-ball"/></svg><span>Sports</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-workshop">Workshop</span><span class="year">2024</span></div>
+<h3>Event-Based Ball Spin Estimation in Sports</h3><p class="authors">T. Nakabayashi, K. Higa, M. Yamaguchi, R. Fujiwara, <strong class="me">H. Saito</strong></p><p class="venue"><strong>CVPR W 2024</strong> · CVSports Workshop</p></div></article>
+<article class="pub is-extra" data-year="2024" data-type="Workshop">
+<div class="pub-art t-sports" aria-hidden="true"><svg><use href="#i-ball"/></svg><span>Sports</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-workshop">Workshop</span><span class="year">2024</span></div>
+<h3>Occlusion Free Multi-Object Tracking Extension using Multi-Camera for Sport</h3><p class="authors">M. Yamane, A. Kondo, M. Hatano, R. Hori, <strong class="me">H. Saito</strong></p><p class="venue"><strong>MMSports 2024</strong> · ACM MM Workshop</p></div></article>
+<article class="pub is-extra" data-year="2023" data-type="Journal">
+<div class="pub-art t-mixed" aria-hidden="true"><svg><use href="#i-ar"/></svg><span>Mixed reality</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-journal">Journal</span><span class="year">2023</span><span class="badge b-award">Award</span></div>
+<h3>Multi-Layer Scene Representation from Composed Focal Stacks</h3><p class="authors">R. Ishikawa, <strong class="me">H. Saito</strong>, D. Kalkofen, S. Mori</p><p class="venue"><em>Journal</em> · Vol. 29, No. 11 · Best Journal Paper Award, IEEE ISMAR 2023</p></div></article>
+<article class="pub is-extra" data-year="2023" data-type="Conference">
+<div class="pub-art t-medical" aria-hidden="true"><svg><use href="#i-plus"/></svg><span>Medical</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-conference">Conference</span><span class="year">2023</span></div>
+<h3>High-Quality Virtual Single-Viewpoint Surgical Video: Geometric Autocalibration of Multiple Cameras in Surgical Lights</h3><p class="authors">Y. Kato, M. Isogawa, S. Mori, <strong class="me">H. Saito</strong>, H. Kajita, Y. Takatsume</p><p class="venue"><strong>MICCAI 2023</strong></p></div></article>
+<article class="pub is-extra" data-year="2023" data-type="Conference">
+<div class="pub-art t-robotics" aria-hidden="true"><svg><use href="#i-arm"/></svg><span>Robotics</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-conference">Conference</span><span class="year">2023</span></div>
+<h3>Learning Food Picking without Food: Fracture Anticipation by Breaking Reusable Fragile Objects</h3><p class="authors">R. Yagawa, R. Ishikawa, M. Hamaya, K. Tanaka, A. Hashimoto, <strong class="me">H. Saito</strong></p><p class="venue"><strong>ICRA 2023</strong></p></div></article>
+<article class="pub is-extra" data-year="2023" data-type="Conference">
+<div class="pub-art t-human" aria-hidden="true"><svg><use href="#i-run"/></svg><span>Human motion</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-conference">Conference</span><span class="year">2023</span></div>
+<h3>Unsupervised Fall Detection on Edge Devices</h3><p class="authors">T. Nakabayashi, <strong class="me">H. Saito</strong></p><p class="venue"><strong>MVA 2023</strong></p></div></article>
+<article class="pub is-extra" data-year="2023" data-type="Workshop">
+<div class="pub-art t-event" aria-hidden="true"><svg><use href="#i-bolt"/></svg><span>Event vision</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-workshop">Workshop</span><span class="year">2023</span></div>
+<h3>Event-Based Blur Kernel Estimation for Blind Motion Deblurring</h3><p class="authors">T. Nakabayashi, K. Hasegawa, M. Matsugu, <strong class="me">H. Saito</strong></p><p class="venue"><strong>CVPR W 2023</strong> · Event-based Vision Workshop</p></div></article>
+<article class="pub is-extra" data-year="2023" data-type="Journal">
+<div class="pub-art t-event" aria-hidden="true"><svg><use href="#i-bolt"/></svg><span>Event vision</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-journal">Journal</span><span class="year">2023</span></div>
+<h3>Event-Based Camera Tracker by ∇t NeRF</h3><p class="authors">M. Masuda, Y. Sekikawa, <strong class="me">H. Saito</strong></p><p class="venue"><em>Journal</em> · Vol. 11</p></div></article>
+<article class="pub is-extra" data-year="2023" data-type="Journal">
+<div class="pub-art t-3d" aria-hidden="true"><svg><use href="#i-cube"/></svg><span>3D vision</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-journal">Journal</span><span class="year">2023</span></div>
+<h3>Accuracy Evaluation and Prediction of Single-Image Camera Calibration</h3><p class="authors">S. Kikkawa, F. Okura, D. Muramatsu, Y. Yagi, <strong class="me">H. Saito</strong></p><p class="venue"><em>Journal</em> · Vol. 11</p></div></article>
+<article class="pub is-extra" data-year="2023" data-type="Article">
+<div class="pub-art t-medical" aria-hidden="true"><svg><use href="#i-plus"/></svg><span>Medical</span></div>
+<div class="pub-body"><div class="pub-meta"><span class="badge b-article">Article</span><span class="year">2023</span></div>
+<h3>Screening for Degenerative Cervical Myelopathy with the 10-Second Grip-and-Release Test Using a Smartphone and Machine Learning</h3><p class="authors">T. Ibara, R. Matsui, T. Koyama, et al., <strong class="me">H. Saito</strong></p><p class="venue"><em>Article</em></p></div></article>
+</div>
+<div class="more"><button class="btn" id="pub-more" aria-expanded="false">Show all 42 papers</button></div>
+</div>
+</section>
+
+<section class="section" id="appointments">
+<div class="wrap">
+<div class="sec-head"><h2>Appointments</h2></div>
+<div class="filters" role="group" aria-label="Filter appointments"><button class="chip is-active" data-appt="all" aria-pressed="true">All <span>7</span></button><button class="chip" data-appt="keio" aria-pressed="false">Keio University <span>6</span></button><button class="chip" data-appt="ext" aria-pressed="false">Visiting <span>1</span></button></div>
+<ol class="timeline" id="appt-list">
+<li class="tl-item" data-group="keio"><div class="tl-date">Present <span class="badge b-current">Current</span></div><div class="tl-card"><h3>Chair</h3><p>School of Informatics, Management and Human Sciences, Graduate School of Science and Technology</p><p class="muted">Keio University</p></div></li>
+<li class="tl-item" data-group="keio"><div class="tl-date">Present <span class="badge b-current">Current</span></div><div class="tl-card"><h3>Group Leader</h3><p>Keio AI Research Center, Keio University Global Research Institute (KGRI)</p><p class="muted">Keio University</p></div></li>
+<li class="tl-item" data-group="keio"><div class="tl-date">2006 – Present <span class="badge b-current">Current</span></div><div class="tl-card"><h3>Professor</h3><p>Department of Information and Computer Science</p><p class="muted">Keio University</p></div></li>
+<li class="tl-item" data-group="keio"><div class="tl-date">2001 – 2006</div><div class="tl-card"><h3>Associate Professor</h3><p>Department of Information and Computer Science</p><p class="muted">Keio University</p></div></li>
+<li class="tl-item" data-group="ext"><div class="tl-date">1997 – 1999</div><div class="tl-card"><h3>Visiting Researcher</h3><p>Virtualized Reality Project, Robotics Institute</p><p class="muted">Carnegie Mellon University</p></div></li>
+<li class="tl-item" data-group="keio"><div class="tl-date">1995 – 2001</div><div class="tl-card"><h3>Assistant Professor</h3><p>Department of Information and Computer Science</p><p class="muted">Keio University</p></div></li>
+<li class="tl-item" data-group="keio"><div class="tl-date">1992 – 1995</div><div class="tl-card"><h3>Research Associate / Assistant Professor</h3><p>Department of Electrical Engineering</p><p class="muted">Keio University</p></div></li>
+</ol>
+<h2 class="mt">Education</h2>
+<ol class="timeline">
+<li class="tl-item"><div class="tl-date">1992</div><div class="tl-card"><h3>Ph.D. in Electrical Engineering</h3><p class="muted">Keio University · Japan</p></div></li>
+<li class="tl-item"><div class="tl-date">1989</div><div class="tl-card"><h3>M.E. in Electrical Engineering</h3><p class="muted">Keio University · Japan</p></div></li>
+<li class="tl-item"><div class="tl-date">1987</div><div class="tl-card"><h3>B.E. in Electrical Engineering</h3><p class="muted">Keio University · Japan</p></div></li>
+</ol>
+</div>
+</section>
+
+<section class="section alt" id="honors">
+<div class="wrap">
+<div class="sec-head"><h2>Honors</h2></div>
+<ul class="honors"><li class="honor"><svg class="honor-ic" aria-hidden="true"><use href="#i-award"/></svg><div><h3>Fellow</h3><p>Institute of Electronics, Information and Communication Engineers (IEICE)</p></div></li>
+<li class="honor"><svg class="honor-ic" aria-hidden="true"><use href="#i-award"/></svg><div><h3>Fellow</h3><p>Virtual Reality Society of Japan (VRSJ)</p></div></li>
+<li class="honor"><svg class="honor-ic" aria-hidden="true"><use href="#i-award"/></svg><div><h3>Best Journal Paper Award</h3><p>IEEE ISMAR 2023 — “Multi-Layer Scene Representation from Composed Focal Stacks”</p></div></li></ul>
+<h2 class="mt">Service</h2>
+<div class="cards"><div class="card"><h3>Society Leadership</h3><ul><li>President, Institute of Image Information and Television Engineers (ITE), 2025</li><li>President, Information and Systems Society of IEICE (IEICE-ISS), 2024</li><li>Chair, IEICE-ISS Technical Committee on Pattern Recognition and Media Understanding (PRMU)</li></ul></div>
+<div class="card"><h3>Conference Leadership</h3><ul><li>General Chair, IEEE ISMAR 2015; Program Chair, IEEE ISMAR 2016</li><li>Program Chair, ACCV 2014</li><li>Scientific Program Chair, EuroVR 2020</li><li>Steering Committee Member, IEEE ISMAR</li><li>General Chair, MVA 2009; General Co-Chair, ICAT 2006 and 2008</li></ul></div>
+<div class="card"><h3>Editorial &amp; Program Committees</h3><ul><li>Editor-in-Chief, IPSJ Transactions on Computer Vision and Applications</li><li>Program Committee, ICCV, IEEE ISMAR, CVMP, and others</li></ul></div></div>
+</div>
+</section>
+
+<section class="section" id="students">
+<div class="wrap two-col">
+<div><h2>Doctoral Graduates</h2><p class="muted">Ph.D. graduates supervised at the Hyper Vision Research Laboratory, Keio University.</p><p class="big-num"><strong>37</strong><span>Ph.D. graduates in total</span></p><p class="muted small">Past members, including master’s and bachelor’s graduates, are listed on the <a href="https://hvrl.ics.keio.ac.jp/past-members" target="_blank" rel="noopener">HVRL past members page</a>.</p></div>
+<div class="phd"><div class="phd-row"><span class="phd-year">2026</span><span>Ryosuke Hori, Ryo Fujii, Shiori Ueda</span></div>
+<div class="phd-row"><span class="phd-year">2025</span><span>Mana Masuda</span></div>
+<div class="phd-row"><span class="phd-year">2023</span><span>Atsunori Moteki</span></div>
+<div class="phd-row"><span class="phd-year">2022</span><span>Tomoya Kaichi, Linlin Zhang, Takehiro Ozawa</span></div>
+<div class="phd-row"><span class="phd-year">2021</span><span>Ryo Hachiuma, Masahiro Yamaguchi, Akiyoshi Kurobe</span></div>
+<div class="phd-row"><span class="phd-year">2020</span><span>Yusuke Sekikawa, Yoshikatsu Nakajima, Naoto Ienaga</span></div>
+<div class="phd-row"><span class="phd-year">2018</span><span>Siim Meerits</span></div>
+<div class="phd-row"><span class="phd-year">2017</span><span>Kosuke Hara</span></div>
+<div class="phd-row"><span class="phd-year">2016</span><span>Kunihiro Hasegawa</span></div>
+<div class="phd-row"><span class="phd-year">2015</span><span>Sho Tamaki, Takenori Hara</span></div>
+<div class="phd-row"><span class="phd-year">2014</span><span>Dao Huu Hung, Takuya Minagawa</span></div>
+<div class="phd-row"><span class="phd-year">2013</span><span>Sandy Eggi Martedi</span></div>
+<div class="phd-row"><span class="phd-year">2012</span><span>Hiroyuki Segi</span></div>
+<div class="phd-row"><span class="phd-year">2011</span><span>Hidenori Tanaka, Yuji Oyamada</span></div>
+<div class="phd-row"><span class="phd-year">2010</span><span>Hiroyo Ishikawa, Hideaki Uchiyama, Tomoaki Teshima</span></div>
+<div class="phd-row"><span class="phd-year">2009</span><span>Songkran Jarusirisawad, Chutisant Kerdvibulvech, Koichiro Yamauchi</span></div>
+<div class="phd-row"><span class="phd-year">2008</span><span>Yuko Uematsu</span></div>
+<div class="phd-row"><span class="phd-year">2006</span><span>Satoshi Yaguchi</span></div>
+<div class="phd-row"><span class="phd-year">2005</span><span>Jiahui Wang, Daisuke Iso, Naho Inamoto</span></div>
+<div class="phd-row"><span class="phd-year">2002</span><span>Makoto Kimura</span></div></div>
+</div>
+</section>
+</main>
+
+<footer class="site-footer" id="contact">
+<div class="wrap foot">
+<div><p class="brand">Hideo Saito<span>.</span></p><p class="muted">Professor, Keio University<br>Department of Information and Computer Science</p></div>
+<div class="contact"><p><svg aria-hidden="true"><use href="#i-pin"/></svg>3-14-1 Hiyoshi, Kohoku-ku, Yokohama 223-8522, Japan</p><p><svg aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:hs@keio.jp">hs@keio.jp</a></p></div>
+<div class="links"><a href="https://scholar.google.com/citations?user=JU9x-bcAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0000-0002-2421-9862" target="_blank" rel="noopener">ORCID</a><a href="https://hvrl.ics.keio.ac.jp/" target="_blank" rel="noopener">HVRL</a></div>
+</div>
+<div class="wrap copy muted small">© 2026 Hideo Saito</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
